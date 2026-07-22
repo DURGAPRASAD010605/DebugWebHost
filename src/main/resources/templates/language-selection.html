@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Language - College Coding Contest</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="language-selection-page">
+    <div class="container">
+        <div class="selection-header">
+            <h1>Select Your Programming Language</h1>
+            <p>Choose the language you will use for the contest. This cannot be changed later.</p>
+        </div>
+
+        <div class="language-cards">
+            <!-- C Programming Card -->
+            <div class="language-card" onclick="selectLanguage('C')">
+                <div class="card-icon">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="40" r="35" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <text x="40" y="50" text-anchor="middle" font-size="28" font-weight="bold" fill="currentColor">C</text>
+                    </svg>
+                </div>
+                <h2>C Programming</h2>
+                <p class="card-description">Fast execution</p>
+                <p class="card-description">Competitive Programming</p>
+                <button class="btn-select">Select</button>
+            </div>
+
+            <!-- Java Card -->
+            <div class="language-card" onclick="selectLanguage('JAVA')">
+                <div class="card-icon">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="40" r="35" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <text x="40" y="50" text-anchor="middle" font-size="24" font-weight="bold" fill="currentColor">Java</text>
+                    </svg>
+                </div>
+                <h2>Java</h2>
+                <p class="card-description">Object Oriented Programming</p>
+                <p class="card-description">Standard JDK Environment</p>
+                <button class="btn-select">Select</button>
+            </div>
+
+            <!-- Python Card -->
+            <div class="language-card" onclick="selectLanguage('PYTHON')">
+                <div class="card-icon">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="40" r="35" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <text x="40" y="50" text-anchor="middle" font-size="20" font-weight="bold" fill="currentColor">Py</text>
+                    </svg>
+                </div>
+                <h2>Python</h2>
+                <p class="card-description">Easy Syntax</p>
+                <p class="card-description">Python 3.x</p>
+                <button class="btn-select">Select</button>
+            </div>
+        </div>
+
+        <div id="confirmationModal" class="modal">
+            <div class="modal-content">
+                <h2>Confirm Language Selection</h2>
+                <p>You have selected <strong id="selectedLanguageName"></strong>.</p>
+                <p class="warning">This cannot be changed later. Are you sure?</p>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" onclick="cancelSelection()">Cancel</button>
+                    <button class="btn-confirm" onclick="confirmSelection()">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/language-selection.js"></script>
+</body>
+</html>
