@@ -26,6 +26,7 @@ public class ErrorResponse {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    @EqualsAndHashCode(callSuper = false)
     public static class ValidationErrorResponse extends ErrorResponse {
         private Map<String, String> errors;
     }
