@@ -47,11 +47,17 @@ public class SecurityConfig {
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/ws/**").permitAll()
                         
+                        // Participant pages (authenticated via custom session token)
+                        .requestMatchers("/language-selection", "/contest-workspace").permitAll()
+                        
                         // Admin endpoints
                         .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN")
                         
-                        // Participant endpoints
-                        .requestMatchers("/contest/**", "/api/participant/**").hasAnyRole("ADMIN", "PARTICIPANT")
+                        // Participant API endpoints (authenticated via custom session token)
+                        .requestMatchers("/api/participant/**").permitAll()
+                        
+                        // Contest API endpoints (authenticated via custom session token)
+                        .requestMatchers("/api/contest/**", "/api/question/**", "/api/submission/**", "/api/leaderboard/**").permitAll()
                         
                         // Any other request needs authentication
                         .anyRequest().authenticated()

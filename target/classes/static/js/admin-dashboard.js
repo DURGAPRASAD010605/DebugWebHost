@@ -284,7 +284,7 @@ function loadLeaderboard() {
         data.forEach(entry => {
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td>${entry.rank}</td>
+                <td>${entry.ranking}</td>
                 <td>${entry.participant.participantId}</td>
                 <td>${entry.participant.studentName}</td>
                 <td>${entry.solvedQuestions}</td>
@@ -738,9 +738,9 @@ function exportLeaderboardCSV() {
     .then(response => response.json())
     .then(data => {
         const csv = [
-            ['Rank', 'Participant ID', 'Name', 'Solved', 'Score', 'Penalty', 'Language'],
+            ['Ranking', 'Participant ID', 'Name', 'Solved', 'Score', 'Penalty', 'Language'],
             ...data.map(entry => [
-                entry.rank,
+                entry.ranking,
                 entry.participant.participantId,
                 entry.participant.studentName,
                 entry.solvedQuestions,

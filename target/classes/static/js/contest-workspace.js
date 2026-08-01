@@ -386,7 +386,7 @@ function loadLeaderboard() {
         data.forEach(entry => {
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td>${entry.rank}</td>
+                <td>${entry.ranking}</td>
                 <td>${entry.participant.participantId}</td>
                 <td>${entry.solvedQuestions}</td>
                 <td>${entry.totalScore}</td>
