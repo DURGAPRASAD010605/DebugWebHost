@@ -72,7 +72,7 @@ public class ContestController {
     
     @PostMapping("/{id}/extend")
     public ResponseEntity<Contest> extendTime(@PathVariable Long id, @RequestBody Map<String, Object> request) {
-        String adminId = request.get("adminId");
+        String adminId = (String) request.get("adminId");
         int additionalMinutes = (Integer) request.get("additionalMinutes");
         Contest contest = contestService.extendTime(id, additionalMinutes, adminId);
         return ResponseEntity.ok(contest);

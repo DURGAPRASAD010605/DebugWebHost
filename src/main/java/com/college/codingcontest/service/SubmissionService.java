@@ -195,7 +195,7 @@ public class SubmissionService {
     private RunCodeResponse.TestCaseResult executeTestCase(String sourceCode, String language, 
                                                            TestCase testCase, int timeLimit, int memoryLimit) {
         RunCodeResponse.TestCaseResult result = new RunCodeResponse.TestCaseResult();
-        result.setTestCaseId(testCase.getId());
+        result.setTestCaseId(testCase.getId().intValue());
         
         try {
             Judge0Service.ExecutionResult execResult = judge0Service.executeCode(

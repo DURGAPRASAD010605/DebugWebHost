@@ -16,6 +16,7 @@ public class RunCodeResponse {
     private Double executionTime;
     private Integer memoryUsage;
     private List<TestCaseResult> testCaseResults;
+    private Integer testCasesPassed;
     
     @Data
     @NoArgsConstructor
@@ -26,5 +27,7 @@ public class RunCodeResponse {
         private String expectedOutput;
         private String actualOutput;
         private String error;
+        private Double executionTime;
+        private Integer memoryUsage;
     }
 }

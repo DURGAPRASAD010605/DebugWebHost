@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Coding Contest</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="landing-page">
+    <div class="container">
+        <!-- Top Right Admin Login -->
+        <div class="top-right">
+            <a href="/admin-login" class="btn-admin-login">Admin Login</a>
+        </div>
+
+        <!-- Center Content -->
+        <div class="center-content">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="55" stroke="currentColor" stroke-width="4" fill="none"/>
+                        <path d="M40 45 L60 35 L80 45 L80 75 L60 85 L40 75 Z" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <path d="M40 45 L60 55 L80 45" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <path d="M60 55 L60 85" stroke="currentColor" stroke-width="3" fill="none"/>
+                    </svg>
+                </div>
+                <h1 class="college-name">College Coding Contest</h1>
+                <p class="tagline">Test Your Coding Skills</p>
+            </div>
+
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="participantId">Participant ID</label>
+                    <input 
+                        type="text" 
+                        id="participantId" 
+                        name="participantId" 
+                        placeholder="Enter your Participant ID"
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                <button type="button" class="btn-enter" onclick="enterContest()">
+                    Enter Contest
+                </button>
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/landing.js"></script>
+</body>
+</html>
