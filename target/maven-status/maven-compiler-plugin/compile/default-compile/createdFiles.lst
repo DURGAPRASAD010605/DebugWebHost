@@ -67,6 +67,7 @@ com\college\codingcontest\repository\AdminRepository.class
 com\college\codingcontest\repository\TestCaseRepository.class
 com\college\codingcontest\entity\Participant$ParticipantStatus.class
 com\college\codingcontest\controller\WebSocketController.class
+com\college\codingcontest\security\SessionTokenAuthenticationFilter.class
 com\college\codingcontest\dto\AdminLoginRequest.class
 com\college\codingcontest\dto\TestCaseDTO.class
 com\college\codingcontest\repository\ContestRepository.class

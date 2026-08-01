@@ -8,6 +8,10 @@ import com.college.codingcontest.entity.ParticipantSession;
 import com.college.codingcontest.repository.ParticipantRepository;
 import com.college.codingcontest.repository.ParticipantSessionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -22,6 +26,9 @@ public class ParticipantService {
     
     @Autowired
     private ParticipantSessionRepository sessionRepository;
+    
+    @Autowired
+    private com.college.codingcontest.security.CustomUserDetailsService customUserDetailsService;
     
     public ParticipantLoginResponse login(ParticipantLoginRequest request) {
         Participant participant = participantRepository.findByParticipantId(request.getParticipantId())
@@ -40,6 +47,15 @@ public class ParticipantService {
         session.setSessionToken(sessionToken);
         session.setExpiresAt(LocalDateTime.now().plusHours(2));
         sessionRepository.save(session);
+        
+        // Set Spring Security authentication
+        UserDetails userDetails = customUserDetailsService.loadUserByUsername(participant.getParticipantId());
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+                userDetails, 
+                null, 
+                userDetails.getAuthorities()
+        );
+        SecurityContextHolder.getContext().setAuthentication(authentication);
         
         return new ParticipantLoginResponse(
                 sessionToken,

@@ -1,6 +1,7 @@
 package com.college.codingcontest.config;
 
 import com.college.codingcontest.security.JwtAuthenticationFilter;
+import com.college.codingcontest.security.SessionTokenAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,6 +33,9 @@ public class SecurityConfig {
     private JwtAuthenticationFilter jwtAuthenticationFilter;
     
     @Autowired
+    private SessionTokenAuthenticationFilter sessionTokenAuthenticationFilter;
+    
+    @Autowired
     private com.college.codingcontest.security.CustomUserDetailsService customUserDetailsService;
     
     @Bean
@@ -47,22 +51,23 @@ public class SecurityConfig {
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/ws/**").permitAll()
                         
-                        // Participant pages (authenticated via custom session token)
-                        .requestMatchers("/language-selection", "/contest-workspace").permitAll()
+                        // Participant pages (require authentication)
+                        .requestMatchers("/language-selection", "/contest-workspace").authenticated()
                         
                         // Admin endpoints
                         .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN")
                         
-                        // Participant API endpoints (authenticated via custom session token)
-                        .requestMatchers("/api/participant/**").permitAll()
+                        // Participant API endpoints (require authentication)
+                        .requestMatchers("/api/participant/**").authenticated()
                         
-                        // Contest API endpoints (authenticated via custom session token)
-                        .requestMatchers("/api/contest/**", "/api/question/**", "/api/submission/**", "/api/leaderboard/**").permitAll()
+                        // Contest API endpoints (require authentication)
+                        .requestMatchers("/api/contest/**", "/api/question/**", "/api/submission/**", "/api/leaderboard/**").authenticated()
                         
                         // Any other request needs authentication
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())
+                .addFilterBefore(sessionTokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         
         return http.build();
