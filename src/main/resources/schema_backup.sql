@@ -135,7 +135,7 @@ CREATE TABLE score (
 CREATE TABLE leaderboard (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     participant_id BIGINT NOT NULL,
-    rank INT NOT NULL,
+    ranking INT NOT NULL,
     total_score INT NOT NULL,
     solved_questions INT NOT NULL,
     penalty INT DEFAULT 0,
@@ -144,7 +144,7 @@ CREATE TABLE leaderboard (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (participant_id) REFERENCES participant(id) ON DELETE CASCADE,
     UNIQUE KEY uk_participant (participant_id),
-    INDEX idx_rank (rank),
+    INDEX idx_ranking (ranking),
     INDEX idx_score (total_score DESC)
 );
 

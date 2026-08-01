@@ -22,7 +22,8 @@ public class Leaderboard {
     @JoinColumn(name = "participant_id", nullable = false)
     private Participant participant;
     
-    private Integer rank;
+    @Column(name = "ranking")
+    private Integer ranking;
     
     @Column(name = "total_score", nullable = false)
     private Integer totalScore;

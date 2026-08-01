@@ -87,11 +87,11 @@ public class LeaderboardService {
         // Assign ranks and save
         leaderboardRepository.deleteAll();
         
-        int rank = 1;
+        int ranking = 1;
         for (LeaderboardEntry entry : entries) {
             Leaderboard leaderboard = new Leaderboard();
             leaderboard.setParticipant(participantRepository.findById(entry.getParticipantId()).orElseThrow());
-            leaderboard.setRank(rank);
+            leaderboard.setRanking(ranking);
             leaderboard.setTotalScore(entry.getTotalScore());
             leaderboard.setSolvedQuestions(entry.getSolvedQuestions());
             leaderboard.setPenalty(entry.getPenalty());
@@ -99,12 +99,12 @@ public class LeaderboardService {
             leaderboard.setLanguage(entry.getLanguage());
             
             leaderboardRepository.save(leaderboard);
-            rank++;
+            ranking++;
         }
     }
     
     public List<Leaderboard> getLeaderboard() {
-        return leaderboardRepository.findAllByOrderByRankAsc();
+        return leaderboardRepository.findAllByOrderByRankingAsc();
     }
     
     public List<Leaderboard> getTop10() {

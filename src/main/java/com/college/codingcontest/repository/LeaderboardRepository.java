@@ -11,7 +11,7 @@ public interface LeaderboardRepository extends JpaRepository<Leaderboard, Long> 
     
     Optional<Leaderboard> findByParticipantId(Long participantId);
     
-    List<Leaderboard> findAllByOrderByRankAsc();
+    List<Leaderboard> findAllByOrderByRankingAsc();
     
     List<Leaderboard> findAllByOrderByTotalScoreDescSolvedQuestionsDescLastSubmissionTimeAsc();
     
