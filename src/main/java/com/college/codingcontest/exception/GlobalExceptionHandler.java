@@ -91,7 +91,11 @@ public class GlobalExceptionHandler {
             errors.put(fieldName, errorMessage);
         });
         
+<<<<<<< HEAD
         ErrorResponse.ValidationErrorResponse error = ErrorResponse.ValidationErrorResponse.validationBuilder()
+=======
+        ErrorResponse.ValidationErrorResponse error = ErrorResponse.ValidationErrorResponse.builder()
+>>>>>>> e5f2b82921f0dcecc2ad0f294347820791c626b1
                 .timestamp(LocalDateTime.now())
                 .status(HttpStatus.BAD_REQUEST.value())
                 .error("Validation Failed")

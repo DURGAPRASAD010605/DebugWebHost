@@ -63,6 +63,7 @@ public class ErrorResponse {
     @Data
     @NoArgsConstructor
     @AllArgsConstructor
+    @EqualsAndHashCode(callSuper = false)
     public static class ValidationErrorResponse extends ErrorResponse {
         private Map<String, String> errors;
         
